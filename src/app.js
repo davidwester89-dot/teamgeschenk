@@ -61,6 +61,7 @@
   if (params.get('g') && f('gelegenheid')) {
     Array.prototype.forEach.call(f('gelegenheid').options, function (o) { if (o.value === params.get('g')) o.selected = true; });
   }
+  if (+params.get('b') > 0 && f('budget')) f('budget').value = +params.get('b');
   function update() {
     var n = Math.round(num(f('aantal'))), b = num(f('budget'));
     if (!n || !b) { ind.innerHTML = 'Vul aantal en budget in voor een indicatie.'; return; }

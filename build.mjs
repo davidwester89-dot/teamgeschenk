@@ -32,7 +32,7 @@ const favicon = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www
 
 const nav = [
   ['/gelegenheden/', 'Gelegenheden'],
-  ['/budget/', 'Budget'],
+  ['/voorbeeldpakketten/', 'Voorbeelden'],
   ['/gids/', 'Gidsen'],
   ['/hoe-werkt-het/', 'Hoe werkt het'],
 ];
@@ -42,7 +42,7 @@ const footer = () => `<footer class="site"><div class="wrap">
 <div><h4>Gelegenheden</h4><ul>${byGroup('gelegenheid').slice(0, 6).map((p) => `<li><a href="${url(p.slug)}">${esc(p.h1)}</a></li>`).join('')}<li><a href="/gelegenheden/">Alle gelegenheden</a></li></ul></div>
 <div><h4>Gidsen en rekenhulpen</h4><ul>${byGroup('gids').map((p) => `<li><a href="${url(p.slug)}">${esc(p.h1.startsWith('Rekenhulp') ? 'Rekenhulp vrije ruimte WKR' : p.h1)}</a></li>`).join('')}</ul></div>
 <div><h4>Op budget en sector</h4><ul>${byGroup('budget').map((p) => `<li><a href="${url(p.slug)}">Tot ${p.slug.match(/\d+/)[0]} euro per persoon</a></li>`).join('')}<li><a href="/sector/">Per sector</a></li></ul></div>
-<div><h4>Teamgeschenk</h4><ul><li><a href="/hoe-werkt-het/">Hoe werkt het</a></li><li><a href="/relatiegeschenken-met-logo/">Relatiegeschenken met logo</a></li><li><a href="/offerte/">Voorstel aanvragen</a></li><li><a href="/contact/">Contact</a></li><li><a href="/voorwaarden/">Voorwaarden</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+<div><h4>Teamgeschenk</h4><ul><li><a href="/hoe-werkt-het/">Hoe werkt het</a></li><li><a href="/voorbeeldpakketten/">Voorbeeldpakketten</a></li><li><a href="/relatiegeschenken-met-logo/">Relatiegeschenken met logo</a></li><li><a href="/offerte/">Voorstel aanvragen</a></li><li><a href="/contact/">Contact</a></li><li><a href="/voorwaarden/">Voorwaarden</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
 </div>
 <p class="legal">${LEGAL} · <a href="mailto:${MAIL}">${MAIL}</a></p>
 </div></footer>`;
@@ -141,6 +141,8 @@ add('', layout({
 <h2 id="gelegenheden">Voor elke gelegenheid</h2>
 ${cards(byGroup('gelegenheid').slice(0, 6))}
 <p><a href="/gelegenheden/">Alle gelegenheden bekijken</a></p>
+<h2>Voorbeeldpakketten</h2>
+<p>Van een brievenbusbedankje rond 25 euro tot een luxe kerstpakket rond 100 euro: <a href="/voorbeeldpakketten/">bekijk de voorbeelden</a> ter inspiratie.</p>
 <h2>Op budget</h2>
 ${cards(byGroup('budget'))}
 <h2>Belasting slim geregeld</h2>
@@ -184,6 +186,32 @@ add('offerte', layout({
 <p class="note" id="verzonden" hidden>Je mailprogramma is geopend met je aanvraag. Verstuur de e-mail om de aanvraag af te ronden. Lukt dat niet? Mail dan direct naar <a href="mailto:${MAIL}">${MAIL}</a>.</p>
 <p class="meta">We gebruiken je gegevens alleen voor je aanvraag, zie ons <a href="/privacy/">privacybeleid</a>. Op een opdracht zijn onze <a href="/voorwaarden/">voorwaarden</a> van toepassing.</p>
 </form>`,
+}));
+
+// ---------- Voorbeeldpakketten ----------
+const pakketten = [
+  ['Brievenbusbedankje', 25, 'Waardering', 'Een klein bedankje dat door de brievenbus past, dus niemand hoeft thuis te zijn.', ['Chocolade', 'Thee of koffie', 'Persoonlijke kaart met jullie tekst']],
+  ['Koffiemoment met logo', 25, 'Relatiegeschenk met logo', 'Voor klanten of het eigen team: iets dat elke dag gebruikt wordt.', ['Mok of thermosbeker met jullie logo', 'Zak koffiebonen of gemalen koffie', 'Kaart met persoonlijke tekst']],
+  ['Smaakpakket uit de regio', 50, 'Kerstpakket', 'Een klassiek pakket met een lokaal verhaal.', ['Lekkernijen van makers uit de regio', 'Jam of chutney met crackers', 'Noten of koekjes', 'Kaart met persoonlijke tekst']],
+  ['Warme winter', 50, 'Eindejaarsgeschenk', 'Neutraal eindejaarsgeschenk zonder kerstthema, voor iedereen goed.', ['Zachte plaid', 'Thee en iets lekkers erbij', 'Kaart met persoonlijke tekst']],
+  ['Thuiswerkpakket', 50, 'Welkomstpakket', 'Voor nieuwe collega\'s of een team dat veel thuis werkt.', ['Laptopstandaard of goede muismat', 'Notitieboek en pen van kwaliteit', 'Koffie of thee', 'Welkomstkaart van het team']],
+  ['Duurzaam pakket', 75, 'Kerstpakket', 'Minder vulling, meer kwaliteit: spullen die lang meegaan.', ['Thermosfles of lunchbox van goede kwaliteit', 'Houdbare biologische producten', 'Iets lekkers voor bij de koffie', 'Kaart met persoonlijke tekst']],
+  ['Luxe kerstpakket', 100, 'Kerstpakket', 'Voor een jaar om te vieren.', ['Uitgebreide selectie delicatessen', 'Bubbels, ook alcoholvrij', 'Een blijvend product, bijvoorbeeld een snijplank met gravering', 'Kaart met persoonlijke tekst']],
+  ['Keuzecadeau', 0, 'Anders', 'Iedere medewerker kiest zelf uit een paar opties en vult zelf het bezorgadres in. Handig bij uiteenlopende wensen of als je geen adreslijst wilt delen.', ['Keuze uit 3 tot 5 cadeaus binnen jouw budget', 'Medewerker vult zelf het adres in', 'Werkt bij elk budget']],
+];
+add('voorbeeldpakketten', layout({
+  slug: 'voorbeeldpakketten', title: 'Voorbeeldpakketten voor medewerkers en relaties | Teamgeschenk',
+  description: 'Voorbeelden van kerstpakketten, bedankjes en relatiegeschenken per budget, van 25 tot 100 euro per persoon. Elk pakket stellen we samen op jouw wensen.',
+  crumbs: [[null, 'Voorbeeldpakketten']], wide: true,
+  body: `<h1 class="page-h1">Voorbeeldpakketten</h1>
+<p class="lead">Ter inspiratie: zo kan een pakket eruitzien bij verschillende budgetten. Elk pakket stellen we samen op jouw wensen, en in je voorstel staat de precieze inhoud. Bedragen zijn per persoon, exclusief btw en verzendkosten.</p>
+<div class="grid pakketten">${pakketten.map(([naam, prijs, gel, tekst, inhoud]) => `<div class="card pakket">
+<p class="prijs">${prijs ? `rond ${prijs} euro` : 'elk budget'}</p>
+<h3>${esc(naam)}</h3><p>${esc(tekst)}</p>
+<ul>${inhoud.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+<p class="pakket-cta"><a class="btn ghost" href="/offerte/?g=${encodeURIComponent(gel)}${prijs ? `&amp;b=${prijs}` : ''}">Dit wil ik ook</a></p></div>`).join('')}</div>
+<div class="note"><p>Liever alcoholvrij, zonder bepaalde allergenen of met jullie logo? Zet het in je aanvraag, dan houden we er rekening mee bij de samenstelling.</p></div>
+<div class="ctabox"><h2>Voorstel binnen jouw budget</h2><p>Vertel ons voor hoeveel mensen, welk budget per persoon en waar het naartoe moet. Je krijgt een voorstel met samenstelling en totaalprijs.</p><p><a class="btn" href="/offerte/">Vraag een voorstel aan</a></p></div>`,
 }));
 
 // ---------- Contact ----------
