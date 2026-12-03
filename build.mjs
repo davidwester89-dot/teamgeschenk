@@ -199,6 +199,8 @@ const pakketten = [
   ['Luxe kerstpakket', 100, 'Kerstpakket', 'Voor een jaar om te vieren.', ['Uitgebreide selectie delicatessen', 'Bubbels, ook alcoholvrij', 'Een blijvend product, bijvoorbeeld een snijplank met gravering', 'Kaart met persoonlijke tekst']],
   ['Keuzecadeau', 0, 'Anders', 'Iedere medewerker kiest zelf uit een paar opties en vult zelf het bezorgadres in. Handig bij uiteenlopende wensen of als je geen adreslijst wilt delen.', ['Keuze uit 3 tot 5 cadeaus binnen jouw budget', 'Medewerker vult zelf het adres in', 'Werkt bij elk budget']],
 ];
+const foto = {"Brievenbusbedankje": "1577653937338-08c5ade88153", "Koffiemoment met logo": "1616241673111-508b4662c707", "Smaakpakket uit de regio": "1669825120306-413a557e2960", "Warme winter": "1764764138818-0b22ab4d4023", "Thuiswerkpakket": "1774451853657-a45138796465", "Duurzaam pakket": "1608755728617-aefab37d2edd", "Luxe kerstpakket": "1668432321756-5109ad1f5916", "Keuzecadeau": "1549465220-1a8b9238cd48"};
+const img = (id, w) => `https://images.unsplash.com/photo-${id}?w=${w}&h=${Math.round(w * 2 / 3)}&fit=crop&auto=format&q=60`;
 add('voorbeeldpakketten', layout({
   slug: 'voorbeeldpakketten', title: 'Voorbeeldpakketten voor medewerkers en relaties | Teamgeschenk',
   description: 'Voorbeelden van kerstpakketten, bedankjes en relatiegeschenken per budget, van 25 tot 100 euro per persoon. Elk pakket stellen we samen op jouw wensen.',
@@ -206,10 +208,12 @@ add('voorbeeldpakketten', layout({
   body: `<h1 class="page-h1">Voorbeeldpakketten</h1>
 <p class="lead">Ter inspiratie: zo kan een pakket eruitzien bij verschillende budgetten. Elk pakket stellen we samen op jouw wensen, en in je voorstel staat de precieze inhoud. Bedragen zijn per persoon, exclusief btw en verzendkosten.</p>
 <div class="grid pakketten">${pakketten.map(([naam, prijs, gel, tekst, inhoud]) => `<div class="card pakket">
+<img class="pakket-foto" src="${img(foto[naam], 480)}" srcset="${img(foto[naam], 480)} 480w, ${img(foto[naam], 800)} 800w" sizes="(max-width:600px) 100vw, 260px" width="480" height="320" loading="lazy" alt="Sfeerbeeld bij ${esc(naam)}">
 <p class="prijs">${prijs ? `rond ${prijs} euro` : 'elk budget'}</p>
 <h3>${esc(naam)}</h3><p>${esc(tekst)}</p>
 <ul>${inhoud.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
 <p class="pakket-cta"><a class="btn ghost" href="/offerte/?g=${encodeURIComponent(gel)}${prijs ? `&amp;b=${prijs}` : ''}">Dit wil ik ook</a></p></div>`).join('')}</div>
+<p class="meta">De foto's zijn sfeerbeelden van <a href="https://unsplash.com/" rel="noopener">Unsplash</a>. De inhoud en verpakking van jouw pakket kunnen afwijken; in je voorstel staat precies wat je krijgt.</p>
 <div class="note"><p>Liever alcoholvrij, zonder bepaalde allergenen of met jullie logo? Zet het in je aanvraag, dan houden we er rekening mee bij de samenstelling.</p></div>
 <div class="ctabox"><h2>Voorstel binnen jouw budget</h2><p>Vertel ons voor hoeveel mensen, welk budget per persoon en waar het naartoe moet. Je krijgt een voorstel met samenstelling en totaalprijs.</p><p><a class="btn" href="/offerte/">Vraag een voorstel aan</a></p></div>`,
 }));
@@ -273,7 +277,7 @@ add('privacy', layout({
 <p class="meta">Versie ${TODAY}</p>
 <p>Teamgeschenk (handelsnaam van Matchcheck, ${ADRES}, KvK 42213411) is verantwoordelijk voor de verwerking van de persoonsgegevens hieronder. Vragen? Mail <a href="mailto:${MAIL}">${MAIL}</a>.</p>
 <h2>Geen cookies, geen tracking</h2>
-<p>Deze site gebruikt geen cookies, geen analytics en geen advertentiepixels. De rekenhulpen werken alleen in je eigen browser; wat je daar invult, wordt niet naar ons verstuurd.</p>
+<p>Deze site gebruikt geen cookies, geen analytics en geen advertentiepixels. De foto's op de pagina met voorbeeldpakketten worden geladen van Unsplash; daarbij ziet Unsplash, zoals elke webserver, je IP-adres. De rekenhulpen werken alleen in je eigen browser; wat je daar invult, wordt niet naar ons verstuurd.</p>
 <h2>Welke gegevens en waarvoor</h2>
 <table><thead><tr><th>Gegevens</th><th>Doel</th><th>Grondslag</th></tr></thead><tbody>
 <tr><td>Naam, bedrijf, e-mail, telefoon en de inhoud van je aanvraag</td><td>Je aanvraag beantwoorden en een voorstel maken</td><td>Verzoek om een overeenkomst te sluiten</td></tr>
