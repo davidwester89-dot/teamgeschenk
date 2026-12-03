@@ -172,7 +172,7 @@ const gidsen = [
 <h2>Wijziging voor bv's vanaf 2026</h2>
 <p>Voor de vennootschapsbelasting is de berekening van de 0,4%-grens per 2026 veranderd. Tot en met 2025 telde ook loon mee dat via de werkkostenregeling werd vergoed. Vanaf 2026 telt alleen nog loon waarover echt loonbelasting is ingehouden (bron: <a href="https://www.sra.nl/nieuws/000000/2025/10/soms-meer-aftrek-gemengde-kosten-in-vpb-vanaf-2026" rel="noopener">SRA</a>). Laat je boekhouder uitrekenen welke methode voor jouw bv het voordeligst is.</p>
 <h2>En de btw?</h2>
-<p>Voor de btw geldt een aparte grens per relatie per jaar. Lees <a href="/gids/btw-relatiegeschenken/">btw op relatiegeschenken</a>.</p>
+<p>Voor de btw geldt een aparte grens per relatie per jaar. Lees <a href="/gids/btw-relatiegeschenken/">btw op relatiegeschenken</a> en <a href="/gids/relatiegeschenk-btw-boeken/">hoe je een relatiegeschenk boekt</a>.</p>
 <div class="warn"><p>Dit is algemene uitleg, geen persoonlijk belastingadvies. De bedragen gelden voor 2025 en 2026 en kunnen per jaar veranderen. Twijfel je, overleg dan met je boekhouder.</p></div>
 ${offerte('Relatiegeschenk aanvragen')}`,
   },
@@ -210,7 +210,7 @@ ${offerte('Relatiegeschenk aanvragen')}`,
 <p>Een bedrijf met 15 medewerkers en een fiscale loonsom van 600.000 euro heeft in 2026 een vrije ruimte van 8.000 euro (2% van 400.000) plus 2.360 euro (1,18% van 200.000) = 10.360 euro. Een kerstpakket van 75 euro voor 15 mensen kost 1.125 euro en past daar ruim in, als de rest van de vrije ruimte niet al op is.</p>
 <p>Reken het zelf uit met de <a href="/gids/cadeau-personeel-belastingvrij/">rekenhulp vrije ruimte</a>.</p>
 <h2>Tips</h2>
-<ul><li>Houd bij wat je in het jaar al uit de vrije ruimte hebt besteed, zoals andere cadeaus of vergoedingen.</li><li>Een sinterklaascadeau, zomercadeau en kerstpakket tellen allemaal mee in dezelfde vrije ruimte.</li><li>Geef je klanten of andere bedrijven een pakket, dan gelden de regels voor <a href="/gids/relatiegeschenken-aftrekbaar/">relatiegeschenken</a>.</li></ul>
+<ul><li>Houd bij wat je in het jaar al uit de vrije ruimte hebt besteed, zoals andere cadeaus of vergoedingen.</li><li>Een sinterklaascadeau, zomercadeau en kerstpakket tellen allemaal mee in dezelfde vrije ruimte.</li><li>Lees ook <a href="/gids/kerstpakket-personeel-aftrekbaar/">of een kerstpakket aftrekbaar is</a>, met de btw-grens per medewerker.</li><li>Geef je klanten of andere bedrijven een pakket, dan gelden de regels voor <a href="/gids/relatiegeschenken-aftrekbaar/">relatiegeschenken</a>.</li></ul>
 <div class="warn"><p>Algemene uitleg, geen persoonlijk advies. Voor bijzondere situaties, zoals een concern of hoge bedragen per medewerker, overleg je met je salarisadministratie of boekhouder.</p></div>
 ${offerte('Kerstpakket aanvragen')}`,
   },
@@ -253,6 +253,68 @@ ${offerte('Pakketten per adres aanvragen')}`,
   },
 ];
 
+
+// ---------- Extra pagina's (3-12-2026) ----------
+const KVK_EIND = 'https://www.kvk.nl/runnen-en-groeien/eindejaarsgeschenk-voor-je-personeel/';
+const extraGidsen = [
+  {
+    group: 'gids', slug: 'gids/kerstpakket-personeel-aftrekbaar', h1: 'Is een kerstpakket voor personeel aftrekbaar?',
+    seoTitle: 'Kerstpakket personeel aftrekbaar? Vpb, IB en btw | Teamgeschenk',
+    description: 'Is een kerstpakket voor je personeel aftrekbaar? Uitleg over de werkkostenregeling, de btw-grens van 227 euro per medewerker en de beperkte aftrek van eten en drinken.',
+    body: `
+<p>Bij een kerstpakket voor je eigen medewerkers spelen drie vragen door elkaar: betaalt de medewerker belasting, mag jij de btw terugvragen en mag je de kosten van de winst aftrekken? We behandelen ze een voor een.</p>
+<h2>1. Loonbelasting: via de werkkostenregeling</h2>
+<p>Een kerstpakket is loon in natura, maar je kunt het onbelast geven via de vrije ruimte van de <a href="/gids/kerstpakket-werkkostenregeling/">werkkostenregeling</a>. In 2026 is die 2,00% over de eerste 400.000 euro fiscale loon en 1,18% daarboven. Ga je erboven, dan betaal je als werkgever 80% eindheffing over het meerdere. De medewerker merkt daar niets van.</p>
+<h2>2. Btw: de grens van 227 euro per medewerker</h2>
+<p>Volgens de <a href="${KVK_EIND}" rel="noopener">KVK</a> mag je de btw op giften en geschenken aan je personeel aftrekken als je per werknemer minder dan 227 euro (exclusief btw) per jaar uitgeeft. Houd daarom per medewerker bij wat je in een jaar geeft: het kerstpakket, maar ook een sinterklaas- of zomercadeau telt mee.</p>
+<h2>3. Winstaftrek: let op bij eten en drinken</h2>
+<p>Kosten van voedsel, drank en genotmiddelen zijn voor de belasting gemengde kosten. Die zijn maar beperkt aftrekbaar: 80% in de inkomstenbelasting of 73,5% in de vennootschapsbelasting, of je kiest voor de drempel van 5.700 euro. Lees de uitleg bij <a href="/gids/relatiegeschenken-aftrekbaar/">relatiegeschenken aftrekbaar</a>, daar staat ook een rekenhulp.</p>
+<p>Of die beperking ook geldt voor een kerstpakket dat je via de werkkostenregeling geeft, is niet helemaal duidelijk. Een gerechtshof oordeelde dat dit soort kosten dan beperkt aftrekbaar blijft; de Hoge Raad heeft daar nog geen uitspraak over gedaan (zie de <a href="https://www.moore-drv.nl/gemengde-kosten-via-de-werkkostenregeling-beperkt-aftrekbaar/" rel="noopener">uitleg van Moore DRV</a>). Laat je boekhouder bepalen hoe je het in jouw aangifte verwerkt.</p>
+<p>Voor bv's is de berekening van de drempel vanaf 2026 veranderd: voor de 0,4% van de loonsom telt alleen nog loon waarover echt loonbelasting is ingehouden (bron: <a href="https://www.sra.nl/nieuws/000000/2025/10/soms-meer-aftrek-gemengde-kosten-in-vpb-vanaf-2026" rel="noopener">SRA</a>).</p>
+<h2>Een pakket zonder eten en drinken</h2>
+<p>Kies je een cadeau zonder voedsel en drank, zoals een plaid, thermosfles of notitieboek, dan speelt de beperkte aftrek voor eten en drinken niet. De werkkostenregeling en de btw-grens gelden dan wel gewoon.</p>
+<div class="warn"><p>Algemene uitleg, geen persoonlijk advies. Bedragen voor 2026. Overleg bij twijfel met je boekhouder of salarisadministratie.</p></div>
+${offerte('Kerstpakket aanvragen')}`,
+  },
+  {
+    group: 'gids', slug: 'gids/relatiegeschenk-btw-boeken', h1: 'Relatiegeschenk boeken: met of zonder btw?',
+    seoTitle: 'Relatiegeschenk boeken met of zonder btw? | Teamgeschenk',
+    description: 'Boek je een relatiegeschenk inclusief of exclusief btw? Zo verwerk je het in je administratie, met de grens van 227 euro per relatie per jaar.',
+    body: `
+<p>Je hebt een geschenk gekocht voor een klant of zakenrelatie en de factuur ligt voor je. Boek je die nu met of zonder btw? Dat hangt af van één vraag: blijf je dit jaar bij deze relatie onder de 227 euro?</p>
+<h2>Onder de 227 euro per relatie: zonder btw</h2>
+<p>Blijven je geschenken aan één relatie (een bedrijf, niet een persoon) in het kalenderjaar onder de 227 euro, dan mag je de btw volledig aftrekken (bron: <a href="https://www.kvk.nl/runnen-en-groeien/relatiegeschenken-en-belasting-dit-zijn-de-regels/" rel="noopener">KVK</a>). Je boekt dan:</p>
+<ul><li>het bedrag <strong>exclusief btw</strong> als kosten, bijvoorbeeld op representatiekosten of relatiegeschenken;</li><li>de btw als <strong>voorbelasting</strong>, die je terugvraagt in je btw-aangifte.</li></ul>
+<h2>Boven de 227 euro: met btw</h2>
+<p>Kom je bij een relatie boven de 227 euro, dan mag je de btw op de geschenken aan die relatie in principe niet aftrekken. Het is alles of niets. Je boekt dan het <strong>volledige bedrag inclusief btw</strong> als kosten, zonder voorbelasting.</p>
+<h2>Voorbeeld</h2>
+<table><thead><tr><th>Situatie</th><th>Kosten</th><th>Voorbelasting</th></tr></thead><tbody>
+<tr><td>2 geschenken van 50 euro excl. btw aan dezelfde klant (100 euro)</td><td>100,00 euro</td><td>21,00 euro</td></tr>
+<tr><td>3 geschenken van 90 euro excl. btw aan dezelfde klant (270 euro)</td><td>326,70 euro</td><td>0 euro</td></tr>
+</tbody></table>
+<p class="meta">Voorbeeld met 21% btw. Op eten en drinken geldt meestal een lager tarief.</p>
+<p>Controleer je eigen situatie met de <a href="/gids/btw-relatiegeschenken/">rekenhulp btw op relatiegeschenken</a>.</p>
+<h2>Houd een lijst per relatie bij</h2>
+<p>Omdat de grens per relatie per jaar geldt, weet je bij het eerste geschenk niet altijd of je eronder blijft. Houd daarom per relatie bij wat je geeft. Kom je later in het jaar alsnog boven de 227 euro, dan klopt de eerder afgetrokken btw niet meer; vraag je boekhouder hoe je dat corrigeert.</p>
+<h2>En de winstbelasting?</h2>
+<p>Los van de btw gelden voor de kosten zelf de regels voor gemengde kosten: 80% of 73,5% aftrekbaar, of de drempel van 5.700 euro. Lees <a href="/gids/relatiegeschenken-aftrekbaar/">zijn relatiegeschenken aftrekbaar?</a></p>
+<div class="warn"><p>Algemene uitleg, geen persoonlijk advies. De KVK noemt geen jaartal bij het bedrag van 227 euro; controleer bij twijfel het actuele bedrag bij de Belastingdienst of je boekhouder.</p></div>
+${offerte('Relatiegeschenk aanvragen')}`,
+  },
+];
+
+const extraGelegenheden = [
+  gelegenheid({
+    slug: 'kerstpakket-personeelsvereniging', h1: 'Kerstpakket via de personeelsvereniging',
+    seoTitle: 'Kerstpakket personeelsvereniging: zo regel je het | Teamgeschenk',
+    description: 'Regelt de personeelsvereniging de kerstpakketten? Zo pak je het aan: budget per lid, wie er meedoet, bezorging per adres en betaling vanuit de vereniging.',
+    intro: 'In veel bedrijven regelt de personeelsvereniging de kerstpakketten, soms naast of in plaats van een pakket van de werkgever. Het bestuur bestaat meestal uit vrijwilligers met weinig tijd, dus een eenvoudige aanpak helpt. Hieronder lees je hoe je het als vereniging regelt.',
+    ideeen: ['Eén pakket voor alle leden, met een alcoholvrije variant op aanvraag', 'Een keuzecadeau: leden kiezen zelf uit een paar opties', 'Een pakket met lokale producten, passend bij de regio van het bedrijf', 'Een kleiner pakket plus een bijdrage aan een activiteit voor alle leden'],
+    letop: [['Wie krijgt een pakket?', 'Leg vooraf vast of alleen leden een pakket krijgen, of ook nieuwe collega\'s, uitzendkrachten en gepensioneerde leden. Dan zijn er geen discussies achteraf.'], ['Budget per lid', 'Reken terug vanuit de kas: het beschikbare bedrag gedeeld door het aantal ontvangers. Houd rekening met verzendkosten als je per adres laat bezorgen.'], ['Betaling en factuur', 'Wij werken met betaling vooraf. De factuur kan op naam van de vereniging, zodat de penningmeester alles netjes kan verantwoorden.'], ['Samen met de werkgever', 'Geeft de werkgever ook iets, stem dan af wie wat geeft. Of en hoe een bijdrage van de werkgever aan de vereniging fiscaal meetelt, hangt af van de opzet; bespreek dat met de salarisadministratie.']],
+    faq: [['Kan elke medewerker zijn eigen adres doorgeven?', 'Ja. Bij een keuzecadeau vult ieder lid zelf het adres in. Anders levert de vereniging één lijst aan met naam en adres; meer gegevens zijn niet nodig.'], ['Hoe vroeg moeten we bestellen?', 'Vraag uiterlijk half november een voorstel aan als je zeker wilt zijn van levering vóór kerst.']],
+  }),
+];
+
 // ---------- Kernpagina's ----------
 const kern = [
   {
@@ -289,7 +351,7 @@ ${offerte()}`,
   },
 ];
 
-export const pages = [...kern, ...gelegenheden, ...budgetten, ...sectoren, ...gidsen];
+export const pages = [...kern, ...gelegenheden, ...extraGelegenheden, ...budgetten, ...sectoren, ...gidsen, ...extraGidsen];
 
 export const groups = {
   gelegenheid: 'Gelegenheden', budget: 'Op budget', sector: 'Per sector', gids: 'Gidsen en rekenhulpen', kern: 'Over bestellen',
