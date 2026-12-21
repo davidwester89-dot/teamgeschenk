@@ -27,6 +27,8 @@ const groupIntro = {
   gids: 'Uitleg over werkkostenregeling, aftrek en btw, met rekenhulpen. Gecontroleerd op ' + CHECKED + '.',
 };
 const byGroup = (g) => pages.filter((p) => p.group === g);
+// Volgorde op de homepage en in de footer: eerst momenten die het hele jaar spelen. Zet kerst vooraan vanaf augustus.
+const uitgelicht = ['afscheidscadeau-collega', 'welkomstpakket-nieuwe-medewerker', 'jubileum-cadeau', 'waardering-cadeau-medewerkers', 'zomercadeau-medewerkers', 'kerstpakket-personeel'].map((s) => pages.find((p) => p.slug === s));
 
 const favicon = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0f6b5c"/><rect x="7" y="13" width="18" height="13" rx="2" fill="#fff"/><rect x="5" y="9" width="22" height="5" rx="1.5" fill="#fff"/><rect x="14.5" y="9" width="3" height="17" fill="#c8553d"/></svg>')}`;
 
@@ -39,7 +41,7 @@ const nav = [
 
 const footer = () => `<footer class="site"><div class="wrap">
 <div class="cols">
-<div><h4>Gelegenheden</h4><ul>${byGroup('gelegenheid').slice(0, 6).map((p) => `<li><a href="${url(p.slug)}">${esc(p.h1)}</a></li>`).join('')}<li><a href="/gelegenheden/">Alle gelegenheden</a></li></ul></div>
+<div><h4>Gelegenheden</h4><ul>${uitgelicht.map((p) => `<li><a href="${url(p.slug)}">${esc(p.h1)}</a></li>`).join('')}<li><a href="/gelegenheden/">Alle gelegenheden</a></li></ul></div>
 <div><h4>Gidsen en rekenhulpen</h4><ul>${byGroup('gids').map((p) => `<li><a href="${url(p.slug)}">${esc(p.h1.startsWith('Rekenhulp') ? 'Rekenhulp vrije ruimte WKR' : p.h1)}</a></li>`).join('')}</ul></div>
 <div><h4>Op budget en sector</h4><ul>${byGroup('budget').map((p) => `<li><a href="${url(p.slug)}">Tot ${p.slug.match(/\d+/)[0]} euro per persoon</a></li>`).join('')}<li><a href="/sector/">Per sector</a></li></ul></div>
 <div><h4>Teamgeschenk</h4><ul><li><a href="/hoe-werkt-het/">Hoe werkt het</a></li><li><a href="/voorbeeldpakketten/">Voorbeeldpakketten</a></li><li><a href="/relatiegeschenken-met-logo/">Relatiegeschenken met logo</a></li><li><a href="/offerte/">Voorstel aanvragen</a></li><li><a href="/contact/">Contact</a></li><li><a href="/voorwaarden/">Voorwaarden</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
@@ -123,12 +125,12 @@ for (const [g, path] of Object.entries(groupPath)) {
 
 // ---------- Home ----------
 add('', layout({
-  slug: '', title: 'Teamgeschenk: cadeaus voor medewerkers en relaties',
-  description: 'Kerstpakketten, relatiegeschenken en cadeaus voor medewerkers, binnen jouw budget samengesteld en bezorgd op kantoor of bij ieder thuis. Voor bedrijven met 5 tot 50 medewerkers.',
+  slug: '', title: 'Teamgeschenk: cadeaus voor teams van 5 tot 50 mensen',
+  description: 'Cadeaus voor kleine teams: afscheid, jubileum, welkom, kerst en relatiegeschenken. Binnen jouw budget samengesteld en bezorgd op het werk of bij ieder thuis.',
   wide: true,
   body: `<section class="hero">
-<h1>Cadeaus voor je team en relaties, zonder gedoe</h1>
-<p class="lead">Jij kiest het budget per persoon, wij stellen een voorstel samen. Na akkoord en betaling regelen we de rest, tot bezorging bij iedereen thuis. Gemaakt voor bedrijven met 5 tot 50 medewerkers in Nederland en Vlaanderen.</p>
+<h1>Cadeaus voor kleine teams, het hele jaar door</h1>
+<p class="lead">Voor bedrijven en praktijken met 5 tot 50 medewerkers in Nederland en Vlaanderen. Van afscheid en jubileum tot kerstpakket: jij kiest het budget per persoon, wij maken een voorstel en regelen de bezorging, op het werk of bij iedereen thuis.</p>
 <div class="cta-row"><a class="btn" href="/offerte/">Vraag een voorstel aan</a><a class="btn ghost" href="/hoe-werkt-het/">Hoe werkt het</a></div>
 </section>
 <h2>Zo werkt het</h2>
@@ -139,7 +141,7 @@ add('', layout({
 <li><strong>Levering.</strong> Op kantoor of bij ieder thuis.</li>
 </ol>
 <h2 id="gelegenheden">Voor elke gelegenheid</h2>
-${cards(byGroup('gelegenheid').slice(0, 6))}
+${cards(uitgelicht)}
 <p><a href="/gelegenheden/">Alle gelegenheden bekijken</a></p>
 <h2>Voorbeeldpakketten</h2>
 <p>Van een brievenbusbedankje rond 25 euro tot een luxe kerstpakket rond 100 euro: <a href="/voorbeeldpakketten/">bekijk de voorbeelden</a> ter inspiratie.</p>
@@ -164,7 +166,7 @@ add('offerte', layout({
 <form class="quote" id="offerte" action="mailto:${MAIL}" method="post" enctype="text/plain">
 <div class="two">
 <div><label for="naam">Naam</label><input id="naam" name="naam" autocomplete="name" required></div>
-<div><label for="bedrijf">Bedrijf</label><input id="bedrijf" name="bedrijf" autocomplete="organization" required></div>
+<div><label for="bedrijf">Bedrijf of organisatie</label><input id="bedrijf" name="bedrijf" autocomplete="organization" required></div>
 </div>
 <div class="two">
 <div><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
