@@ -52,6 +52,29 @@
     run();
   });
 
+  // ---------- Vestigingsadres pas tonen na een klik (tegen spam en crawlers) ----------
+  var ADRES = '==gchFWbrxWQgckQgUTM4EDIscTMgQXYhJHdzJ3bvB3U';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-adres]'), function (knop) {
+    knop.addEventListener('click', function () {
+      var tekst = document.createElement('span');
+      tekst.tabIndex = -1;
+      tekst.textContent = atob(ADRES.split('').reverse().join(''));
+      knop.parentNode.replaceChild(tekst, knop);
+      tekst.focus();
+    });
+  });
+
+  // ---------- Snelle indicatie ----------
+  Array.prototype.forEach.call(document.querySelectorAll('[data-snel]'), function (form) {
+    var uit = q(form, '.snel-uit strong');
+    var run = function () {
+      var n = Math.round(num(form.elements.n)), b = num(q(form, 'input[name=b]:checked'));
+      uit.textContent = n && b ? eur.format(n * b) : '€ 0';
+    };
+    form.addEventListener('input', run);
+    run();
+  });
+
   // ---------- Offertetool ----------
   var form = document.getElementById('offerte');
   if (!form) return;
@@ -62,6 +85,7 @@
     Array.prototype.forEach.call(f('gelegenheid').options, function (o) { if (o.value === params.get('g')) o.selected = true; });
   }
   if (+params.get('b') > 0 && f('budget')) f('budget').value = +params.get('b');
+  if (+params.get('n') > 0 && f('aantal')) f('aantal').value = Math.round(+params.get('n'));
   function update() {
     var n = Math.round(num(f('aantal'))), b = num(f('budget'));
     if (!n || !b) { ind.innerHTML = 'Vul aantal en budget in voor een indicatie.'; return; }
