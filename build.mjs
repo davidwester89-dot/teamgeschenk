@@ -4,6 +4,10 @@ import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { pages, groups, CHECKED } from './src/pages.mjs';
 import { icon, doos, stapel } from './src/art.mjs';
+import { teKoop } from './src/te-koop.mjs';
+
+// true: alleen de te-koop-pagina. false (of WEBSHOP=1 node build.mjs): de volledige webshop.
+const TE_KOOP = !process.env.WEBSHOP;
 
 const SITE = 'https://teamgeschenk.nl';
 const MAIL = 'info@teamgeschenk.nl';
@@ -370,6 +374,14 @@ for (const [path, tekst] of [...files, ['app.js', js], ['style.css', css]]) {
   for (const deel of [adres.split(',')[0], adres.match(/\d{4} [A-Z]{2}/)[0]]) if (tekst.includes(deel)) throw new Error(`Adres leesbaar in ${path}`);
 }
 
+// ---------- Te koop: alleen deze ene pagina publiceren ----------
+if (TE_KOOP) {
+  files.clear();
+  sitemap.length = 0;
+  add('', teKoop({ site: SITE, favicon }));
+  add('404', teKoop({ site: SITE, favicon }), false);
+}
+
 // ---------- Schrijven ----------
 await rm(OUT, { recursive: true, force: true });
 for (const [path, html] of files) {
@@ -377,8 +389,10 @@ for (const [path, html] of files) {
   await mkdir(dirname(full), { recursive: true });
   await writeFile(full, html);
 }
-await writeFile(join(OUT, 'style.css'), css);
-await writeFile(join(OUT, 'app.js'), js);
+if (!TE_KOOP) {
+  await writeFile(join(OUT, 'style.css'), css);
+  await writeFile(join(OUT, 'app.js'), js);
+}
 await cp('src/fonts', join(OUT, 'fonts'), { recursive: true });
 await writeFile(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

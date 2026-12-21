@@ -1,5 +1,7 @@
 # Teamgeschenk.nl
 
+**De domeinnaam staat te koop.** De build publiceert daarom alleen `src/te-koop.mjs`. De webshop staat er nog: `WEBSHOP=1 node build.mjs`, of `TE_KOOP` in `build.mjs` op `false`.
+
 Statische site, zonder dependencies.
 
 - Bouwen: `node build.mjs` (Node 18+), resultaat in `dist/`
