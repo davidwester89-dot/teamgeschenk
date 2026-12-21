@@ -1,0 +1,73 @@
+// Eigen tekeningen (SVG) voor Teamgeschenk. Geen foto's, geen externe bestanden.
+const C = { deep: '#0b4f45', green: '#1c8a76', mint: '#bfe3d8', sun: '#ffc23d', coral: '#e8674a', cream: '#fff6e3', kraft: '#d9a45f', kraftD: '#b9803f', choco: '#5a3420', white: '#ffffff', ink: '#143029' };
+
+// Elk icoon is getekend op 64 x 64.
+const icons = {
+  // ---------- Producten ----------
+  chocolade: `<rect x="14" y="8" width="36" height="48" rx="3" fill="${C.choco}"/><path d="M26 8v26M38 8v26M14 21h36M14 34h36" stroke="#7a4a30" stroke-width="2"/><path d="M12 32l6 3 6-3 6 3 6-3 6 3 6-3 4 2v20a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3z" fill="${C.coral}"/><rect x="20" y="42" width="24" height="8" rx="2" fill="${C.cream}"/>`,
+  thee: `<rect x="12" y="20" width="40" height="36" rx="4" fill="${C.green}"/><rect x="10" y="13" width="44" height="10" rx="3" fill="${C.deep}"/><rect x="19" y="30" width="26" height="18" rx="3" fill="${C.cream}"/><path d="M26 44c0-7 5-10 12-10 0 7-4 11-12 10zM26 44l6-5" fill="${C.green}" stroke="${C.deep}" stroke-width="1.5"/>`,
+  koffie: `<path d="M16 14h32l3 40a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3z" fill="${C.choco}"/><path d="M15 7h34v8H15z" fill="#7a4a30"/><rect x="19" y="25" width="26" height="22" rx="3" fill="${C.sun}"/><ellipse cx="32" cy="36" rx="6" ry="8" transform="rotate(30 32 36)" fill="${C.choco}"/><path d="M35 29c-4 4-2 9-6 14" stroke="${C.sun}" stroke-width="1.8" fill="none"/>`,
+  kaart: `<rect x="8" y="14" width="48" height="36" rx="3" fill="${C.white}"/><rect x="8" y="14" width="48" height="36" rx="3" fill="none" stroke="${C.mint}" stroke-width="2"/><path d="M32 40c-9-6-10-10-9-13 1.5-4 7-4 9 0 2-4 7.5-4 9 0 1 3 0 7-9 13z" fill="${C.coral}"/>`,
+  mok: `<path d="M44 24h6a8 8 0 0 1 0 20h-6" fill="none" stroke="${C.deep}" stroke-width="5"/><path d="M12 16h34v32a7 7 0 0 1-7 7H19a7 7 0 0 1-7-7z" fill="${C.green}"/><circle cx="29" cy="35" r="9" fill="${C.sun}"/><path d="M25 35l3 3 6-6" stroke="${C.deep}" stroke-width="2.5" fill="none"/>`,
+  kaas: `<path d="M6 40L44 14c8 3 13 12 14 26z" fill="${C.sun}"/><path d="M6 40h52v14H6z" fill="#f0a92a"/><circle cx="40" cy="30" r="4" fill="#f0a92a"/><circle cx="28" cy="35" r="2.5" fill="#f0a92a"/><circle cx="20" cy="47" r="3" fill="${C.sun}"/><circle cx="44" cy="48" r="3.5" fill="${C.sun}"/>`,
+  jam: `<rect x="15" y="20" width="34" height="37" rx="7" fill="${C.coral}"/><path d="M13 9h38l3 11-5-2-5 3-6-3-6 3-6-3-5 3-5-3-6 2z" fill="${C.sun}"/><path d="M18 9v9M26 9v10M38 9v10M46 9v9" stroke="${C.cream}" stroke-width="2"/><rect x="20" y="31" width="24" height="15" rx="3" fill="${C.white}"/><circle cx="29" cy="39" r="4" fill="${C.coral}"/><circle cx="35" cy="38" r="4" fill="#c44a30"/>`,
+  koekje: `<circle cx="32" cy="32" r="24" fill="${C.kraft}"/><circle cx="32" cy="32" r="24" fill="none" stroke="${C.kraftD}" stroke-width="3"/><circle cx="24" cy="24" r="4" fill="${C.choco}"/><circle cx="40" cy="22" r="3" fill="${C.choco}"/><circle cx="43" cy="37" r="4" fill="${C.choco}"/><circle cx="29" cy="42" r="3.5" fill="${C.choco}"/><circle cx="19" cy="36" r="2.5" fill="${C.choco}"/>`,
+  plaid: `<rect x="8" y="16" width="48" height="14" rx="6" fill="${C.coral}"/><rect x="8" y="27" width="48" height="14" rx="6" fill="#d4533a"/><rect x="8" y="38" width="48" height="14" rx="6" fill="${C.coral}"/><path d="M18 16v36M26 16v36" stroke="${C.cream}" stroke-width="3"/><path d="M40 52v6M45 52v6M50 52v6" stroke="${C.sun}" stroke-width="2.5"/>`,
+  laptop: `<path d="M22 44l6-12h8l6 12v10H22z" fill="${C.kraftD}"/><rect x="10" y="10" width="44" height="28" rx="3" fill="${C.ink}"/><rect x="13" y="13" width="38" height="22" rx="1" fill="${C.mint}"/><path d="M14 54h36" stroke="${C.kraft}" stroke-width="5"/><path d="M20 20h14M20 26h22" stroke="${C.green}" stroke-width="2.5"/>`,
+  notitie: `<rect x="12" y="8" width="34" height="48" rx="4" fill="${C.deep}"/><rect x="18" y="8" width="3" height="48" fill="${C.green}"/><rect x="26" y="18" width="15" height="9" rx="2" fill="${C.cream}"/><path d="M50 12l5 3-4 34-3 6-1-7z" fill="${C.sun}"/><path d="M48 55l-1-7 4 1z" fill="${C.ink}"/>`,
+  thermos: `<rect x="23" y="4" width="18" height="12" rx="3" fill="${C.ink}"/><path d="M20 20c0-3 2-5 5-5h14c3 0 5 2 5 5v34a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6z" fill="${C.green}"/><path d="M20 28h24v10H20z" fill="${C.sun}"/><path d="M25 20v34" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>`,
+  olie: `<rect x="28" y="4" width="8" height="8" rx="1.5" fill="${C.kraftD}"/><path d="M28 11h8v9c0 3 8 5 8 13v21a5 5 0 0 1-5 5H25a5 5 0 0 1-5-5V33c0-8 8-10 8-13z" fill="#7f9b3a"/><rect x="20" y="35" width="24" height="16" fill="${C.cream}"/><path d="M26 47c0-6 5-8 11-8 0 6-4 9-11 8z" fill="${C.green}"/>`,
+  bubbels: `<path d="M27 4h10v18c0 4 8 7 8 15v18a5 5 0 0 1-5 5H24a5 5 0 0 1-5-5V37c0-8 8-11 8-15z" fill="${C.deep}"/><path d="M26 4h12v15H26z" fill="${C.sun}"/><rect x="19" y="37" width="26" height="14" fill="${C.cream}"/><path d="M25 44h14" stroke="${C.sun}" stroke-width="3"/>`,
+  plank: `<path d="M27 4h10v12h5a7 7 0 0 1 7 7v30a7 7 0 0 1-7 7H22a7 7 0 0 1-7-7V23a7 7 0 0 1 7-7h5z" fill="${C.kraft}"/><circle cx="32" cy="10" r="2.5" fill="${C.cream}"/><path d="M22 26v26M42 24v22" stroke="${C.kraftD}" stroke-width="2"/><path d="M32 46c-7-5-8-8-7-10.5 1.2-3 5.5-3 7 0 1.5-3 5.8-3 7 0 1 2.5 0 5.5-7 10.5z" fill="none" stroke="${C.kraftD}" stroke-width="2.2"/>`,
+  cadeau: `<rect x="10" y="26" width="44" height="31" rx="3" fill="${C.coral}"/><rect x="7" y="18" width="50" height="11" rx="3" fill="#d4533a"/><rect x="28" y="18" width="8" height="39" fill="${C.sun}"/><path d="M32 18c-4-10-16-13-16-6 0 5 9 6 16 6zM32 18c4-10 16-13 16-6 0 5-9 6-16 6z" fill="none" stroke="${C.sun}" stroke-width="4"/>`,
+  cadeauGekozen: `<rect x="10" y="26" width="44" height="31" rx="3" fill="${C.green}"/><rect x="7" y="18" width="50" height="11" rx="3" fill="${C.deep}"/><rect x="28" y="18" width="8" height="39" fill="${C.cream}"/><circle cx="46" cy="18" r="13" fill="${C.sun}"/><path d="M40 18l4.5 4.5 8-8.5" stroke="${C.ink}" stroke-width="3.5" fill="none"/>`,
+  // ---------- Gelegenheden ----------
+  kerst: `<rect x="28" y="48" width="8" height="11" fill="${C.kraftD}"/><path d="M32 6l13 18h-6l10 13h-6l9 13H12l9-13h-6l10-13h-6z" fill="${C.green}"/><circle cx="27" cy="28" r="3" fill="${C.sun}"/><circle cx="37" cy="36" r="3" fill="${C.coral}"/><circle cx="25" cy="44" r="3" fill="${C.coral}"/><circle cx="41" cy="46" r="2.5" fill="${C.sun}"/><path d="M32 1l2 4 4 .6-3 3 .8 4.4-3.8-2-3.8 2 .8-4.4-3-3 4-.6z" fill="${C.sun}"/>`,
+  thuis: `<path d="M8 30L32 9l24 21v26a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z" fill="${C.cream}"/><path d="M4 32L32 7l28 25" fill="none" stroke="${C.coral}" stroke-width="6"/><rect x="14" y="36" width="13" height="22" fill="${C.deep}"/><rect x="33" y="42" width="18" height="16" rx="1.5" fill="${C.kraft}"/><path d="M42 42v16" stroke="${C.sun}" stroke-width="4"/>`,
+  eindejaar: `<rect x="8" y="12" width="48" height="46" rx="5" fill="${C.mint}"/><path d="M8 17a5 5 0 0 1 5-5h38a5 5 0 0 1 5 5v9H8z" fill="${C.coral}"/><path d="M20 6v11M44 6v11" stroke="${C.ink}" stroke-width="4"/><path d="M32 31l3.4 7 7.6 1-5.6 5.3 1.4 7.7-6.8-3.7-6.8 3.7 1.4-7.7L21 39l7.6-1z" fill="${C.sun}"/>`,
+  sint: `<rect x="9" y="9" width="46" height="46" rx="6" fill="${C.choco}"/><rect x="13" y="13" width="38" height="38" rx="3" fill="#7a4a30"/><path d="M41 25c-1-4-5-6-9-6-5 0-9 2.5-9 6.5 0 9 18 4 18 13 0 4-4 6.5-9 6.5s-9-2-10-6" fill="none" stroke="${C.cream}" stroke-width="6"/>`,
+  zomer: `<path d="M20 34h24L32 60z" fill="${C.kraft}"/><path d="M24 34l12 16M40 34L28 50" stroke="${C.kraftD}" stroke-width="2"/><circle cx="24" cy="25" r="10" fill="${C.coral}"/><circle cx="40" cy="25" r="10" fill="${C.cream}"/><circle cx="32" cy="16" r="10" fill="${C.sun}"/><rect x="17" y="30" width="30" height="6" rx="3" fill="${C.kraftD}"/>`,
+  waardering: `<path d="M32 57C10 42 6 31 9 22c4-11 18-11 23 0 5-11 19-11 23 0 3 9-1 20-23 35z" fill="${C.coral}"/><path d="M17 25c1-4 4-6 7-6" stroke="#fff" stroke-opacity=".6" stroke-width="3.5" fill="none"/>`,
+  jubileum: `<path d="M20 34l-6 25 9-4 6 6 5-22zM44 34l6 25-9-4-6 6-5-22z" fill="${C.green}"/><circle cx="32" cy="25" r="20" fill="${C.sun}"/><circle cx="32" cy="25" r="14" fill="${C.cream}"/><path d="M32 15l3 6.3 6.8.9-5 4.7 1.2 6.8-6-3.3-6 3.3 1.2-6.8-5-4.7 6.8-.9z" fill="${C.coral}"/>`,
+  welkom: `<path d="M32 36C32 20 22 12 9 11c0 14 9 23 23 25zM32 32c0-12 8-20 22-21 0 14-8 21-22 21z" fill="${C.green}"/><path d="M32 38V22" stroke="${C.deep}" stroke-width="3"/><path d="M16 36h32v7H16z" fill="${C.coral}"/><path d="M19 43h26l-3 15a3 3 0 0 1-3 2H25a3 3 0 0 1-3-2z" fill="#d4533a"/>`,
+  afscheid: `<path d="M22 28v26M32 24v30M42 28v26" stroke="${C.green}" stroke-width="3"/><path d="M14 10l4 4 4-6 4 6 4-4v10a8 8 0 0 1-16 0z" fill="${C.coral}"/><path d="M36 10l4 4 4-6 4 6 4-4v10a8 8 0 0 1-16 0z" fill="${C.sun}"/><path d="M25 5l3.5 4L32 3l3.5 6L39 5v10a7 7 0 0 1-14 0z" fill="${C.cream}"/><path d="M12 34l40 0-9 26H21z" fill="${C.kraft}"/><path d="M16.5 47h31l-2 6H18.5z" fill="${C.deep}"/>`,
+  zorg: `<path d="M32 57C10 42 6 31 9 22c4-11 18-11 23 0 5-11 19-11 23 0 3 9-1 20-23 35z" fill="${C.green}"/><path d="M28 20h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="${C.cream}"/>`,
+  paas: `<path d="M32 5c11 0 19 17 19 30 0 14-8 24-19 24S13 49 13 35C13 22 21 5 32 5z" fill="${C.sun}"/><path d="M14 30l6 5 6-5 6 5 6-5 6 5 6-5" fill="none" stroke="${C.coral}" stroke-width="4"/><path d="M15 44h34" stroke="${C.green}" stroke-width="5"/><circle cx="25" cy="19" r="2.5" fill="${C.cream}"/><circle cx="37" cy="18" r="2.5" fill="${C.cream}"/>`,
+  slinger: `<path d="M3 14c18 12 40 12 58 0" fill="none" stroke="${C.ink}" stroke-width="2.5"/><path d="M7 16l11 6-7 14z" fill="${C.coral}"/><path d="M21 22l12 1-6 15z" fill="${C.sun}"/><path d="M35 23l12-2-4 16z" fill="${C.green}"/><path d="M48 21l10-5-2 15z" fill="${C.coral}"/><rect x="20" y="46" width="24" height="14" rx="2" fill="${C.green}"/><rect x="18" y="41" width="28" height="7" rx="2" fill="${C.deep}"/><rect x="30" y="41" width="5" height="19" fill="${C.sun}"/>`,
+  // ---------- Overig ----------
+  team: `<circle cx="16" cy="24" r="8" fill="${C.kraft}"/><circle cx="48" cy="24" r="8" fill="${C.kraftD}"/><path d="M3 56c0-12 5-20 13-20s13 8 13 20z" fill="${C.sun}"/><path d="M35 56c0-12 5-20 13-20s13 8 13 20z" fill="${C.coral}"/><circle cx="32" cy="18" r="10" fill="${C.cream}"/><path d="M15 58c0-16 7-25 17-25s17 9 17 25z" fill="${C.green}"/>`,
+  rekenen: `<rect x="13" y="5" width="38" height="54" rx="6" fill="${C.deep}"/><rect x="19" y="11" width="26" height="12" rx="2" fill="${C.mint}"/><g fill="${C.cream}"><rect x="19" y="29" width="7" height="7" rx="1.5"/><rect x="28.5" y="29" width="7" height="7" rx="1.5"/><rect x="19" y="38" width="7" height="7" rx="1.5"/><rect x="28.5" y="38" width="7" height="7" rx="1.5"/><rect x="19" y="47" width="16.5" height="7" rx="1.5"/></g><rect x="38" y="29" width="7" height="16" rx="1.5" fill="${C.coral}"/><rect x="38" y="47" width="7" height="7" rx="1.5" fill="${C.sun}"/>`,
+  envelop: `<rect x="6" y="14" width="52" height="38" rx="4" fill="${C.cream}"/><path d="M6 18l26 20 26-20" fill="none" stroke="${C.coral}" stroke-width="4"/>`,
+};
+
+export const icon = (naam, cls = 'ico') => `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true" focusable="false" stroke-linejoin="round" stroke-linecap="round">${icons[naam]}</svg>`;
+
+// Open doos van bovenaf, met de inhoud van een voorbeeldpakket erin getekend.
+const plek = {
+  3: [[34, 54, -7], [95, 46, 4], [156, 56, -4]],
+  4: [[31, 28, -7], [76, 84, 4], [120, 29, -3], [165, 82, 6]],
+};
+export const doos = (inhoud) => {
+  const p = plek[inhoud.length];
+  const s = inhoud.length === 4 ? 1.02 : 1.12;
+  return `<svg class="doos" viewBox="0 0 260 180" aria-hidden="true" focusable="false" stroke-linejoin="round" stroke-linecap="round">
+<path d="M22 20L36 4h188l14 16zM22 160l14 16h188l14-16zM22 20L6 34v112l16 14zM238 20l16 14v112l-16 14z" fill="${C.kraftD}"/>
+<rect x="20" y="18" width="220" height="144" rx="5" fill="${C.kraft}"/><rect x="28" y="26" width="204" height="128" rx="3" fill="#f8ead0"/>
+<path d="M34 40l18 8M60 34l-10 16M108 32l16 9M206 34l16 12M34 118l14 14M66 146l18-6M116 138l-12 10M150 146l20-6M212 138l10-16M92 40l-8 14M222 92l-8 14M36 84l10 12" stroke="#ead2a4" stroke-width="3"/>
+${inhoud.map((n, i) => `<g transform="translate(${p[i][0]} ${p[i][1]}) rotate(${p[i][2]} 32 32) scale(${s})">${icons[n]}</g>`).join('')}</svg>`;
+};
+
+// Stapel cadeaus met een naamkaartje voor iedereen in het team.
+const pak = (i, x, y, w, h, kleur, lint, naam, tx, ty, r) => `<g class="pak" style="--i:${i}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${kleur}"/><rect x="${x + w - 16}" y="${y}" width="16" height="${h}" rx="6" fill="#000" opacity=".08"/><rect x="${x - 5}" y="${y}" width="${w + 10}" height="20" rx="5" fill="${kleur}"/><rect x="${x - 5}" y="${y + 17}" width="${w + 10}" height="5" fill="#000" opacity=".12"/><rect x="${x + w * 0.62}" y="${y}" width="16" height="${h}" fill="${lint}"/>
+<g transform="translate(${tx} ${ty}) rotate(${r})"><path d="M14 0h${naam.length * 10.5 + 18}a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H14L0 17z" fill="#fff"/><circle cx="13" cy="17" r="3.5" fill="${C.deep}"/><text x="24" y="23.5" class="naam">${naam}</text></g></g>`;
+
+export const stapel = () => `<svg class="stapel" viewBox="0 0 520 430" role="img" aria-label="Getekende stapel cadeaus, elk met een naamkaartje van een collega" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="262" cy="410" rx="236" ry="14" fill="#000" opacity=".18"/>
+${pak(0, 34, 286, 150, 124, C.coral, C.cream, 'Sanne', 44, 336, -4)}
+${pak(1, 192, 300, 152, 110, C.mint, C.coral, 'Youssef', 200, 344, 3)}
+${pak(2, 354, 272, 134, 138, C.kraft, C.deep, 'Tom', 362, 330, -5)}
+${pak(3, 84, 172, 158, 114, C.sun, C.coral, 'Mila', 98, 218, 4)}
+${pak(4, 258, 186, 170, 86, C.cream, C.green, 'Noor', 270, 222, -3)}
+<g class="pak" style="--i:5"><g transform="translate(166 34) rotate(-7) scale(1.15)">${icons.olie}</g><g transform="translate(222 48) rotate(8) scale(1)">${icons.chocolade}</g><g transform="translate(262 52) rotate(4) scale(.95)">${icons.koffie}</g><path d="M164 100l-22-20M330 100l22-20" stroke="#157665" stroke-width="14"/><rect x="164" y="98" width="166" height="88" rx="6" fill="${C.green}"/><rect x="314" y="98" width="16" height="88" rx="6" fill="#000" opacity=".1"/><rect x="190" y="98" width="16" height="88" fill="${C.sun}"/>
+<g transform="translate(214 126) rotate(-3)"><path d="M14 0h61a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H14L0 17z" fill="#fff"/><circle cx="13" cy="17" r="3.5" fill="${C.deep}"/><text x="24" y="23.5" class="naam">Dirk</text></g></g>
+</svg>`;
